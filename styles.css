@@ -121,18 +121,22 @@ h1 {
   margin: 0 0 18px;
   color: var(--muted);
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: clamp(0.94rem, 1.8vw, 1.08rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.4;
   letter-spacing: -0.012em;
   text-align: center;
 }
 
+.reading-page h1 {
+  font-size: clamp(2.55rem, 6vw, 4rem);
+}
+
 .bookshelf {
-  min-height: 370px;
+  min-height: 225px;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 18px 0 48px;
+  gap: 7px;
+  padding: 6px 0 30px;
   border-bottom: 2px solid var(--rule);
   overflow-x: auto;
   overflow-y: visible;
@@ -140,10 +144,18 @@ h1 {
   scrollbar-width: thin;
 }
 
+.featured-bookshelf {
+  margin-bottom: 12px;
+}
+
+.bookshelf:not(.featured-bookshelf) {
+  gap: 16px;
+}
+
 .book-card {
   position: relative;
-  width: 56px;
-  height: 330px;
+  width: 34px;
+  height: 185px;
   margin-left: 2px;
   transform-style: preserve-3d;
   transform-origin: left center;
@@ -152,17 +164,17 @@ h1 {
 
 .book-card:hover,
 .book-card:focus-within {
-  margin-right: 204px;
+  margin-right: 114px;
   transform: rotateY(-12deg) translateX(8px) translateY(-3px);
 }
 
 .book-date {
   position: absolute;
-  top: calc(100% + 9px);
+  top: calc(100% + 7px);
   left: 50%;
   color: var(--muted);
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -175,7 +187,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 0;
+  padding: 10px 0;
   color: #121212;
   background: #6da2c4;
   border: 1px solid rgba(0, 0, 0, 0.16);
@@ -188,9 +200,10 @@ h1 {
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
   line-height: 1;
   white-space: nowrap;
-  font-size: 1rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  transform: scale(0.9);
 }
 
 .hyperspace-book .book-spine {
@@ -209,7 +222,7 @@ h1 {
   align-items: center;
   gap: 0.26em;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -235,9 +248,9 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.62rem;
+  font-size: 0.52rem;
   font-weight: 500;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -261,7 +274,7 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.9rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -286,7 +299,7 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -303,7 +316,7 @@ h1 {
 }
 
 .handbook-book .book-title {
-  font-size: 0.86rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -328,9 +341,9 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -353,7 +366,7 @@ h1 {
   align-items: center;
   gap: 0.22em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.66rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
@@ -377,7 +390,7 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.82rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -402,16 +415,16 @@ h1 {
 .envlaw-spine-title {
   display: inline-flex;
   align-items: center;
-  gap: 0.24em;
+  gap: 0.12em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.73rem;
+  font-size: 0.45rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .envlaw-spine-title span:last-child {
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.4rem;
 }
 
 .envlaw-spine-title .divider {
@@ -436,11 +449,11 @@ h1 {
 .hawking-spine-title {
   display: inline-flex;
   align-items: center;
-  gap: 0.24em;
+  gap: 0.14em;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.48rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -464,14 +477,52 @@ h1 {
   align-items: center;
   gap: 0.24em;
   font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
-  font-size: 0.78rem;
+  font-size: 0.62rem;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .precipice-spine-title .divider {
   opacity: 0.58;
+}
+
+.part100-book .book-spine {
+  color: #e7eefb;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    #07101d;
+  background-size: 22px 22px;
+  border-color: rgba(130, 151, 188, 0.24);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.26), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.part100-book .book-cover {
+  background: #07101d;
+}
+
+.part100-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.part100-spine-title span:first-child {
+  font-size: 0.82rem;
+}
+
+.part100-spine-title span:last-child,
+.part100-spine-title .divider {
+  color: #ff8a3d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
 }
 
 .zero-book .book-spine {
@@ -493,7 +544,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 0.22em;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   letter-spacing: 0.015em;
 }
 
@@ -512,8 +563,8 @@ h1 {
   position: absolute;
   z-index: 1;
   display: block;
-  width: 212px;
-  height: 330px;
+  width: 120px;
+  height: 185px;
   top: 0;
   left: 100%;
   overflow: hidden;
