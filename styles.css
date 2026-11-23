@@ -78,6 +78,12 @@ a:hover {
   margin: 0 auto;
 }
 
+.reading-page .intro {
+  min-height: min(620px, calc(100vh - 54px));
+  display: flex;
+  flex-direction: column;
+}
+
 h1 {
   margin: 0 0 22px;
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
@@ -111,6 +117,434 @@ h1 {
   margin-top: 10px;
 }
 
+.reading-note {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
+  font-size: clamp(0.94rem, 1.8vw, 1.08rem);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  text-align: center;
+}
+
+.bookshelf {
+  min-height: 370px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 18px 0 48px;
+  border-bottom: 2px solid var(--rule);
+  overflow-x: auto;
+  overflow-y: visible;
+  perspective: 1000px;
+  scrollbar-width: thin;
+}
+
+.book-card {
+  position: relative;
+  width: 56px;
+  height: 330px;
+  margin-left: 2px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 180ms ease, margin-right 180ms ease;
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  margin-right: 204px;
+  transform: rotateY(-12deg) translateX(8px) translateY(-3px);
+}
+
+.book-date {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  color: var(--muted);
+  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
+  font-size: 0.72rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.book-spine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  color: #121212;
+  background: #6da2c4;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.13), 0 10px 18px rgba(0, 0, 0, 0.1);
+  writing-mode: vertical-rl;
+}
+
+.book-title {
+  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hyperspace-book .book-spine {
+  color: #ffffff;
+  background: radial-gradient(circle at 50% 35%, rgba(20, 205, 255, 0.28), transparent 34%), #020816;
+  border-color: rgba(0, 32, 54, 0.6);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.3), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.hyperspace-book .book-cover {
+  background: #020816;
+}
+
+.space-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.space-spine-title .divider {
+  color: #50d7ff;
+}
+
+.watched-book .book-spine {
+  color: #69b9e0;
+  background: radial-gradient(circle at 50% 80%, rgba(77, 143, 218, 0.28), transparent 38%), #050507;
+  border-color: rgba(40, 75, 96, 0.55);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.32), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.watched-book .book-cover {
+  background: #050507;
+}
+
+.watched-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.watched-spine-title .divider {
+  opacity: 0.65;
+}
+
+.martian-book .book-spine {
+  color: #ffffff;
+  background: linear-gradient(180deg, #050505 0 46%, #a64d1f 100%);
+  border-color: rgba(82, 31, 12, 0.58);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.3), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.martian-book .book-cover {
+  background: #050505;
+}
+
+.martian-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.martian-spine-title .divider {
+  color: #d36c2c;
+}
+
+.coolidge-book .book-spine {
+  color: #f1bf58;
+  background: linear-gradient(180deg, #111111 0%, #252525 100%);
+  border-color: rgba(42, 42, 42, 0.65);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.34), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.coolidge-book .book-cover {
+  background: #111111;
+}
+
+.coolidge-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.coolidge-spine-title .divider {
+  color: #ffffff;
+  opacity: 0.72;
+}
+
+.handbook-book .book-spine {
+  color: #111111;
+  background: #f5f5f1;
+}
+
+.handbook-book .book-title {
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.handbook-book .book-cover {
+  background: #f8f8f5;
+}
+
+.penguin-book .book-spine {
+  color: #ffffff;
+  background: #06171c;
+  border-color: rgba(0, 0, 0, 0.42);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.22), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.penguin-book .book-cover {
+  background: #06171c;
+}
+
+.classic-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.classic-spine-title .divider {
+  color: #bd7a42;
+}
+
+.roman-book .book-spine {
+  color: #f7f0e7;
+  background: #943823;
+  border-color: rgba(111, 51, 32, 0.44);
+}
+
+.roman-book .book-cover {
+  background: #943823;
+}
+
+.roman-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.roman-spine-title .divider {
+  color: #f7f0e7;
+}
+
+.city-book .book-spine {
+  color: #f2efe8;
+  background: #16080a;
+  border-color: rgba(43, 10, 12, 0.58);
+}
+
+.city-book .book-cover {
+  background: #16080a;
+}
+
+.city-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.city-spine-title .divider {
+  color: #a95e32;
+}
+
+.envlaw-book .book-spine {
+  color: #f4c44d;
+  background:
+    linear-gradient(180deg, #b51f2f 0 12%, transparent 12%),
+    radial-gradient(circle at 42% 45%, rgba(255, 255, 255, 0.16), transparent 23%),
+    linear-gradient(180deg, #082d61 0%, #0d3e79 82%, #385384 82% 100%);
+  border-color: rgba(4, 22, 52, 0.58);
+}
+
+.envlaw-book .book-cover {
+  background: #082d61;
+}
+
+.envlaw-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.envlaw-spine-title span:last-child {
+  color: #ffffff;
+  font-size: 0.68rem;
+}
+
+.envlaw-spine-title .divider {
+  color: #ffffff;
+}
+
+.hawking-book .book-spine {
+  color: #ffffff;
+  background: #05043a;
+  border-color: rgba(3, 3, 32, 0.46);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.22), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.hawking-book .book-title {
+  opacity: 1;
+}
+
+.hawking-book .book-cover {
+  background: #8fa5aa;
+}
+
+.hawking-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hawking-spine-title .divider {
+  opacity: 0.72;
+}
+
+.precipice-book .book-spine {
+  color: #f5f1e8;
+  background: linear-gradient(180deg, #050505 0 70%, #242832 100%);
+  border-color: rgba(18, 20, 24, 0.65);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.34), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.precipice-book .book-cover {
+  background: #050505;
+}
+
+.precipice-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  font-family: "KaTeX Main", "Latin Modern Roman", "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.precipice-spine-title .divider {
+  opacity: 0.58;
+}
+
+.zero-book .book-spine {
+  color: #111111;
+  background: #6b9ec3;
+  border-color: rgba(47, 78, 103, 0.42);
+  box-shadow: inset -8px 0 14px rgba(40, 71, 96, 0.18), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.zero-book .book-title {
+  opacity: 1;
+}
+
+.zero-book .book-cover {
+  background: #6b9ec3;
+}
+
+.zero-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  font-size: 0.95rem;
+  letter-spacing: 0.015em;
+}
+
+.zero-spine-title .small {
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.zero-spine-title .light,
+.zero-spine-title .divider {
+  color: #d8d8d5;
+}
+
+.book-cover {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 212px;
+  height: 330px;
+  top: 0;
+  left: 100%;
+  overflow: hidden;
+  background: #6da2c4;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: rotateY(88deg);
+  transform-origin: left center;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.book-card:hover .book-cover,
+.book-card:focus-within .book-cover {
+  opacity: 1;
+  transform: rotateY(8deg);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.reading-page .links {
+  margin-top: auto;
+}
+
 .links {
   display: flex;
   align-items: center;
@@ -136,6 +570,18 @@ h1 {
   .page {
     min-height: auto;
     padding: 34px 24px 48px;
+  }
+
+  .reading-page .intro {
+    min-height: auto;
+  }
+
+  .reading-page .links {
+    margin-top: 28px;
+  }
+
+  .bookshelf {
+    min-height: 220px;
   }
 
   .links {
