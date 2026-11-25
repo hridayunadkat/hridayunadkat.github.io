@@ -283,6 +283,35 @@ h1 {
   color: #d36c2c;
 }
 
+.handmaid-book .book-spine {
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 52% 48%, #ef1f2b 0 25%, transparent 26%),
+    linear-gradient(180deg, #061514 0 38%, #ef1f2b 38% 86%, #061514 86% 100%);
+  border-color: rgba(4, 19, 18, 0.62);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.3), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.handmaid-book .book-cover {
+  background: #061514;
+}
+
+.handmaid-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.handmaid-spine-title .divider {
+  color: #061514;
+  opacity: 0.7;
+}
+
 .coolidge-book .book-spine {
   color: #f1bf58;
   background: linear-gradient(180deg, #111111 0%, #252525 100%);
@@ -557,6 +586,35 @@ h1 {
 .zero-spine-title .light,
 .zero-spine-title .divider {
   color: #d8d8d5;
+}
+
+.sales-book .book-spine {
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 32%, rgba(255, 255, 255, 0.72), transparent 22%),
+    radial-gradient(circle at 16% 74%, rgba(6, 58, 92, 0.94), transparent 46%),
+    linear-gradient(180deg, #3ba8ce 0%, #1f7ca8 45%, #0a3555 100%);
+  border-color: rgba(22, 83, 112, 0.48);
+  box-shadow: inset -8px 0 14px rgba(0, 45, 70, 0.24), 0 10px 18px rgba(0, 0, 0, 0.1);
+}
+
+.sales-book .book-cover {
+  background: #1f7ca8;
+}
+
+.sales-spine-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sales-spine-title .divider {
+  opacity: 0.75;
 }
 
 .book-cover {
