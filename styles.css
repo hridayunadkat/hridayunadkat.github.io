@@ -82,14 +82,30 @@ a:hover {
 
 @media (min-width: 760px) {
   .page {
+    /* Match the content area to the square album grid at 75% zoom. */
+    --content-size: clamp(500px, 133.33vh - 545px, 720px);
     zoom: 0.75;
     min-height: auto;
     padding-top: 22px;
     padding-bottom: 14px;
   }
 
+  .home-page .bio-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: var(--content-size);
+  }
+
+  .reading-page .bookshelf {
+    min-height: calc((var(--content-size) - 12px) / 2);
+    align-items: center;
+  }
+
   .albums-page .album-grid {
-    width: min(100%, clamp(435px, 133.33vh - 545px, 720px));
+    width: min(100%, var(--content-size));
+    min-height: var(--content-size);
+    align-content: center;
     margin: 0 auto;
     gap: 18px;
     padding-bottom: 0;
@@ -671,6 +687,18 @@ h1 {
 
 .sales-spine-title .divider {
   opacity: 0.75;
+}
+
+.orwell-book .book-spine,
+.orwell-book .book-cover {
+  background: #474546;
+  color: #dedddf;
+}
+
+.orwell-book .book-title {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .book-cover {

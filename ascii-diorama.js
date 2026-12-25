@@ -520,8 +520,11 @@
     ctx.drawImage(image, (image.naturalWidth - size) / 2, (image.naturalHeight - size) / 2,
       size, size, 0, 0, cover.width, cover.height);
     const output = ctx.createImageData(cover.width, cover.height);
-    print(cover, canvas(96, 60).getContext("2d"), output);
+    const samples = canvas(96, 60);
+    print(cover, samples.getContext("2d"), output);
     ctx.putImageData(output, 0, 0);
+    cover.dataset.columns = samples.width;
+    cover.dataset.rows = samples.height;
     cover.setAttribute("aria-hidden", "true");
     image.after(cover);
   }
