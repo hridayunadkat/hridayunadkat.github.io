@@ -63,25 +63,68 @@ a:hover {
 }
 
 .page {
-  width: min(100%, 840px);
+  --hero-height: clamp(216px, 31.2vw, 292px);
+  --hero-gap: 32px;
+  width: min(100%, 980px);
   min-height: 100vh;
-  padding: 22px 28px 32px;
+  padding: 18px 28px 32px;
   margin: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
 .intro {
   width: 100%;
-  max-width: 720px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
-.reading-page .intro {
-  min-height: min(620px, calc(100vh - 54px));
-  display: flex;
-  flex-direction: column;
+@media (min-width: 760px) {
+  .page {
+    zoom: 0.75;
+    min-height: auto;
+    padding-top: 22px;
+    padding-bottom: 14px;
+  }
+
+  .albums-page .album-grid {
+    width: min(100%, clamp(435px, 133.33vh - 545px, 720px));
+    margin: 0 auto;
+    gap: 18px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.intro > :not(.ascii-hero) {
+  max-width: 720px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.ascii-hero {
+  position: relative;
+  width: 80%;
+  height: var(--hero-height);
+  margin: 0 auto var(--hero-gap);
+  overflow: hidden;
+  background: transparent;
+}
+
+.ascii-hero canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ascii-hero a {
+  position: absolute;
+}
+
+.ascii-hero a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 
 h1 {
@@ -117,20 +160,6 @@ h1 {
   margin-top: 10px;
 }
 
-.reading-note {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.4;
-  letter-spacing: -0.012em;
-  text-align: center;
-}
-
-.reading-page h1 {
-  font-size: clamp(2.55rem, 6vw, 4rem);
-}
-
 .bookshelf {
   min-height: 225px;
   display: flex;
@@ -149,10 +178,11 @@ h1 {
 }
 
 .bookshelf:not(.featured-bookshelf) {
-  gap: 16px;
+  gap: 8px;
 }
 
 .book-card {
+  zoom: 1.11;
   position: relative;
   width: 34px;
   height: 185px;
@@ -676,14 +706,6 @@ h1 {
   object-fit: cover;
 }
 
-.reading-page .links {
-  margin-top: auto;
-}
-
-.albums-page .intro {
-  max-width: 780px;
-}
-
 .album-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -694,7 +716,37 @@ h1 {
 }
 
 .album-card {
+  position: relative;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.album-card:focus-visible,
+.album-card[aria-pressed="true"] {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.album-card[data-hint]::after {
+  content: attr(data-hint);
+  position: absolute;
+  inset: auto 0 0;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  font: 16px "KaTeX Main", serif;
+}
+
+.album-card canvas {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  background: rgba(250, 250, 249, 0.48);
+  pointer-events: none;
 }
 
 .album-card img {
@@ -739,8 +791,8 @@ h1 {
   align-items: center;
   justify-content: flex-start;
   gap: 9px;
-  padding-top: 18px;
-  margin-top: 28px;
+  padding-top: 12px;
+  margin-top: 18px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
@@ -749,24 +801,32 @@ h1 {
   text-transform: lowercase;
 }
 
-@media (min-width: 760px) {
-  .page {
-    padding-top: 22px;
-  }
+.contact-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.contact-links a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 30px;
+}
+
+.contact-links a:is(:hover, :focus-visible) {
+  color: var(--muted);
+}
+
+.contact-links svg {
+  width: 21px;
+  height: 21px;
 }
 
 @media (max-width: 520px) {
   .page {
     min-height: auto;
     padding: 34px 24px 48px;
-  }
-
-  .reading-page .intro {
-    min-height: auto;
-  }
-
-  .reading-page .links {
-    margin-top: 28px;
   }
 
   .bookshelf {

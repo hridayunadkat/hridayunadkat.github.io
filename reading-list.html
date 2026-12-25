@@ -18,15 +18,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./ascii-diorama.js" defer></script>
   </head>
   <body>
     <main class="page reading-page">
       <section class="intro" aria-label="Reading list">
+        <div class="ascii-hero" data-ascii-diorama></div>
         <h1>Reading List</h1>
-
-        <p class="reading-note">
-          A running list of books, papers, and essays I keep coming back to.
-        </p>
 
         <div class="bookshelf featured-bookshelf" aria-label="Current bookshelf">
           <article class="book-card china-book" aria-label="On China by Henry Kissinger">
@@ -280,15 +278,20 @@
         <nav class="links" aria-label="Page links">
           <a href="./index.html">home</a>
           <span aria-hidden="true">|</span>
-          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer">linkedin</a>
-          <span aria-hidden="true">|</span>
-          <a href="mailto:hriday@tryripline.com">email</a>
-          <span aria-hidden="true">|</span>
-          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer">x</a>
-          <span aria-hidden="true">|</span>
           <a href="./reading-list.html">reading list</a>
           <span aria-hidden="true">|</span>
           <a href="./no-skip-albums/">no skip albums</a>
+        </nav>
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#linkedin"/></svg>
+          </a>
+          <a href="mailto:hriday@tryripline.com" aria-label="Email">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#email"/></svg>
+          </a>
+          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer" aria-label="X">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#x"/></svg>
+          </a>
         </nav>
       </section>
     </main>

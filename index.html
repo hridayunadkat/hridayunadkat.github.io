@@ -18,10 +18,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./ascii-diorama.js" defer></script>
   </head>
   <body>
-    <main class="page">
+    <main class="page home-page">
       <section class="intro" aria-label="About Hriday Unadkat">
+        <div class="ascii-hero" data-ascii-diorama></div>
+
         <h1>Hriday Unadkat</h1>
 
         <ul class="bio-list">
@@ -30,15 +33,15 @@
             Launched my first rocket at 15 and first experiment to space at 17.
           </li>
           <li>
-            Collaborated with the
+            Interned in high school at
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=nasa.gov&sz=32')" href="https://www.nasa.gov/" target="_blank" rel="noreferrer">NASA</a>
-            GeneLab Research group as a high school intern, with research published at
+            GeneLab &amp; published research at
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=asgsr.org&sz=32')" href="https://asgsr.org/" target="_blank" rel="noreferrer">ASGSR</a>.
           </li>
           <li>
-            Restarted Princeton SpaceShot as the Team Lead in my freshman year, a
-            two-stage rocketry initiative that taught me the principles of rocket design,
-            hiring, fundraising, and regulatory compliance through junior year.
+            In my freshman year of college, restarted Princeton SpaceShot, a two-stage
+            solid propellant rocket team, where I led the build of the rocket for 3 years,
+            raised $25,000, and studied ITAR law.
           </li>
           <li>
             Worked on the Starlink thermal engineering team at
@@ -46,7 +49,7 @@
             as a sophomore in college.
           </li>
           <li>
-            Selected as a scholar of the
+            Selected for
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=matthewisakowitzfoundation.org&sz=32')" href="https://matthewisakowitzfoundation.org/hriday-unadkat" target="_blank" rel="noreferrer">2025 Inaugural Class of the Matthew Isakowitz Commercial Space Scholarship</a>
             as a junior in college.
           </li>
@@ -57,7 +60,7 @@
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=crsreports.congress.gov&sz=32')" href="https://www.congress.gov/crs-product/R46896#ifn116" target="_blank" rel="noreferrer">Congressional Research Service</a>.
             Now writing for my own newsletter,
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=substack.com&sz=32')" href="https://horizonhighlights.substack.com/" target="_blank" rel="noreferrer">Horizon Highlights</a>,
-            reaching more than 400,000 readers.
+            reaching more than 400,000 folks.
           </li>
           <li>
             Designed the first bat-inspired robotic wing at Princeton University for my
@@ -65,7 +68,7 @@
             <a class="org-link" style="--icon: url('https://www.google.com/s2/favicons?domain=princeton.edu&sz=32')" href="https://bamlab.princeton.edu/" target="_blank" rel="noreferrer">Bioinspired Adaptive Morphology Lab</a>.
           </li>
           <li>
-            Recently graduated from Princeton University with a dual degree in Mechanical
+            Graduated from Princeton University with a dual degree in Mechanical
             and Aerospace Engineering, a minor in Robotics, and a fellowship with the law
             program.
           </li>
@@ -76,18 +79,23 @@
           </li>
         </ul>
 
-        <nav class="links" aria-label="Contact links">
+        <nav class="links" aria-label="Page links">
           <a href="./index.html">home</a>
-          <span aria-hidden="true">|</span>
-          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer">linkedin</a>
-          <span aria-hidden="true">|</span>
-          <a href="mailto:hriday@tryripline.com">email</a>
-          <span aria-hidden="true">|</span>
-          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer">x</a>
           <span aria-hidden="true">|</span>
           <a href="./reading-list.html">reading list</a>
           <span aria-hidden="true">|</span>
           <a href="./no-skip-albums/">no skip albums</a>
+        </nav>
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#linkedin"/></svg>
+          </a>
+          <a href="mailto:hriday@tryripline.com" aria-label="Email">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#email"/></svg>
+          </a>
+          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer" aria-label="X">
+            <svg aria-hidden="true"><use href="./assets/contact-icons.svg#x"/></svg>
+          </a>
         </nav>
       </section>
     </main>

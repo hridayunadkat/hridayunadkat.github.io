@@ -14,56 +14,71 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
+    <script src="../ascii-diorama.js" defer></script>
+    <script src="./previews.js" defer></script>
   </head>
   <body>
     <main class="page reading-page albums-page">
       <section class="intro" aria-label="No-skip albums">
+        <div class="ascii-hero" data-ascii-diorama></div>
         <h1>No-Skip Albums</h1>
 
-        <p class="reading-note">generational.</p>
-
         <div class="album-grid" aria-label="Album grid">
-          <article class="album-card">
+          <button class="album-card" type="button" aria-label="Preview Butterflies">
             <img src="../assets/michael-jackson-invincible.png" alt="Invincible album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/01 - Butterflies - Michael Jackson.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Loving You">
             <img src="../assets/michael-jackson-xscape.jpg" alt="Xscape album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/02 - Loving You - Michael Jackson.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Less Than Zero">
             <img src="../assets/dwn-fwm.jpg" alt="DWN FWM album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/03 - Less Than Zero - The Weeknd.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Hot in NY">
             <img src="../assets/apricot-princess.jpg" alt="Apricot Princess album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/04 - Hot in NY - Malcolm Todd.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview What You Won't Do for Love">
             <img src="../assets/bobby-caldwell.png" alt="Bobby Caldwell album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/05 - What You Won't Do for Love - Bobby Caldwell.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Privileged Rappers">
             <img src="../assets/heaven-knows.png" alt="Heaven Knows album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/06 - Privileged Rappers - Drake &amp; 21 Savage.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview No Enhancers">
             <img src="../assets/jackman.png" alt="Jackman album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/07 - No Enhancers - Jack Harlow.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Whisper My Name">
             <img src="../assets/alone-at-prom.png" alt="Alone at Prom album cover" />
-          </article>
-          <article class="album-card">
+            <audio preload="none" src="../9 songs/08 - Whisper My Name - Drake.mp3"></audio>
+          </button>
+          <button class="album-card" type="button" aria-label="Preview Khaabon Ke Parinday">
             <img src="../assets/zindagi-na-milegi-dobara.png" alt="Zindagi Na Milegi Dobara album cover" />
-          </article>
+            <audio preload="none" src="../9 songs/09 - Khaabon Ke Parinday - Alyssa Mendonsa &amp; Mohit Chauhan.mp3"></audio>
+          </button>
         </div>
 
         <nav class="links" aria-label="Page links">
           <a href="../index.html">home</a>
           <span aria-hidden="true">|</span>
-          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer">linkedin</a>
-          <span aria-hidden="true">|</span>
-          <a href="mailto:hriday@tryripline.com">email</a>
-          <span aria-hidden="true">|</span>
-          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer">x</a>
-          <span aria-hidden="true">|</span>
           <a href="../reading-list.html">reading list</a>
           <span aria-hidden="true">|</span>
           <a href="./">no skip albums</a>
+        </nav>
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="https://www.linkedin.com/in/hriday-unadkat/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#linkedin"/></svg>
+          </a>
+          <a href="mailto:hriday@tryripline.com" aria-label="Email">
+            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#email"/></svg>
+          </a>
+          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer" aria-label="X">
+            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#x"/></svg>
+          </a>
         </nav>
       </section>
     </main>
