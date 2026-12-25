@@ -33,6 +33,8 @@
   }
 
   function vibrate(sheet) {
+    const geometry = window.albumContours.get(sheet);
+    if (!geometry) return null;
     // Never write to the original raster: even a pixel read/write round trip can
     // change semi-transparent glyph edges through premultiplied alpha rounding.
     const canvas = sheet.cloneNode();
@@ -44,18 +46,16 @@
     const cells = [];
     for (let y = 0; y < canvas.height; y += h) {
       for (let x = 0; x < canvas.width; x += w) {
-        const dx = x + w / 2 - canvas.width / 2;
-        const dy = y + h / 2 - canvas.height / 2;
-        const r = Math.hypot(dx, dy);
-        cells.push({ x, y, r: Math.round(r), nx: dx / r, ny: dy / r,
-          phase: x * .11 + y * .18, offset: 0, speed: 0 });
+        cells.push({ x, y, phase: x * .11 + y * .18, dx: 0, dy: 0, vx: 0, vy: 0 });
       }
     }
 
-    // Cells at the same radius share a driving force, but move independently.
-    const field = new Float32Array(Math.ceil(Math.hypot(canvas.width, canvas.height) / 2) + 1);
+    // Evaluate each pulse once per travel distance, then superpose its
+    // contributions in each glyph's local contour frames.
+    const wave = new Float32Array(Math.ceil(Math.hypot(canvas.width, canvas.height)) + 1);
+    const detail = new Float32Array(wave.length);
     const hits = [];
-    let bass = 0, treble = 0, average = 0, lastHit = -1;
+    let bass = 0, treble = 0, average = 0, lastHit = -1, phase = 0;
     let time = 0, previous = performance.now(), released = false, frame;
 
     function restore() {
@@ -71,28 +71,37 @@
       let low = 0, high = 0;
       if (!released) {
         analyser.getFloatFrequencyData(spectrum);
-        low = 1.6 * band(20, 95) + .8 * band(95, 250);
+        const sub = band(20, 95), upper = band(95, 250);
+        low = 1.6 * sub + .8 * upper;
         high = Math.min(1, 3 * band(2500, 10000));
         // Compare the attack to both a fast envelope and the recent bass floor.
         const attack = low - bass;
         if (attack > .055 + average * .09 && low > average * 1.04 && time - lastHit > .15) {
-          hits.push({ start: time, strength: Math.min(1, low * .6 + attack * 1.8) });
+          const strength = Math.min(1, low * .65 + attack * 1.8);
+          const depth = sub / (sub + upper);
+          hits.push({
+            start: time, strength,
+            speed: 320 + 320 * strength + 100 * depth,
+            frequency: 52 - 22 * depth,
+            reach: 42 + 145 * strength
+          });
           lastHit = time;
         }
         average += (low - average) * (1 - Math.exp(-dt * 2));
       }
       bass += (low - bass) * (1 - Math.exp(-dt * (released ? 6 : 18)));
       treble += (high - treble) * (1 - Math.exp(-dt * 25));
-      while (hits.length && time - hits[0].start > .85) hits.shift();
-
-      for (let r = 0; r < field.length; r++) {
-        let force = 5 * bass * Math.sin(time * 16 - r * .038);
+      while (hits.length && time - hits[0].start > 1.25) hits.shift();
+      phase += dt * (12 + 8 * bass);
+      for (let d = 0; d < wave.length; d++) {
+        let force = 5 * bass * Math.sin(phase - d * .045) * Math.exp(-d / 105);
         for (const hit of hits) {
-          // A compression front followed by alternating, decaying expansion rings.
-          const age = time - hit.start - r / 780;
-          if (age >= 0) force -= 19 * hit.strength * Math.sin(age * 39) * Math.exp(-age * 9);
+          const age = time - hit.start - d / hit.speed;
+          if (age >= 0) force -= 21 * hit.strength * Math.sin(age * hit.frequency) *
+            Math.exp(-age * 7 - d / hit.reach);
         }
-        field[r] = force * Math.min(1, r / 35) * Math.min(1, (field.length - r) / 80);
+        wave[d] = force;
+        detail[d] = 2.4 * treble * Math.exp(-d / 32);
       }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -100,16 +109,31 @@
       const steps = Math.ceil(dt * 120) || 1;
       const step = dt / steps;
       let motion = 0;
-      for (const cell of cells) {
-        const { x, y, r, nx, ny, phase } = cell;
-        const target = field[r] + 1.8 * treble * Math.sin(phase + time * 68);
-        for (let i = 0; i < steps; i++) {
-          cell.speed += ((target - cell.offset) * 3600 - cell.speed * 55) * step;
-          cell.offset += cell.speed * step;
+      for (let k = 0; k < cells.length; k++) {
+        const cell = cells[k];
+        const { x, y } = cell;
+        const jitter = Math.sin(cell.phase + time * 68);
+        let fx = 0, fy = 0;
+        for (const { gain, vectors } of geometry.fields) {
+          const i = k * 5;
+          const d = vectors[i];
+          const normal = wave[d] * gain;
+          const tangent = detail[d] * jitter * gain;
+          fx += normal * vectors[i + 1] + tangent * vectors[i + 3];
+          fy += normal * vectors[i + 2] + tangent * vectors[i + 4];
         }
-        motion = Math.max(motion, Math.abs(cell.offset), Math.abs(cell.speed) / 60);
-        const u = x + Math.round(nx * cell.offset);
-        const v = y + Math.round(ny * cell.offset);
+        // Soft limit constructive interference without flattening softer attacks.
+        const limit = 1 / Math.sqrt(1 + (fx * fx + fy * fy) / 324);
+        for (let i = 0; i < steps; i++) {
+          cell.vx += ((fx * limit - cell.dx) * 3600 - cell.vx * 55) * step;
+          cell.vy += ((fy * limit - cell.dy) * 3600 - cell.vy * 55) * step;
+          cell.dx += cell.vx * step;
+          cell.dy += cell.vy * step;
+        }
+        motion = Math.max(motion, Math.abs(cell.dx), Math.abs(cell.dy),
+          Math.abs(cell.vx) / 60, Math.abs(cell.vy) / 60);
+        const u = x + Math.round(cell.dx);
+        const v = y + Math.round(cell.dy);
         ctx.drawImage(sheet, x, y, w, h, u, v, w, h);
       }
       if (released && !hits.length && motion < .1) restore();

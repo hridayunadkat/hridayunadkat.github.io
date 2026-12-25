@@ -521,6 +521,7 @@
       size, size, 0, 0, cover.width, cover.height);
     const output = ctx.createImageData(cover.width, cover.height);
     const samples = canvas(96, 60);
+    window.albumContours?.prepare(image, cover, samples.width, samples.height);
     print(cover, samples.getContext("2d"), output);
     ctx.putImageData(output, 0, 0);
     cover.dataset.columns = samples.width;
