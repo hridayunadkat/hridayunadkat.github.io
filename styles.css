@@ -82,8 +82,8 @@ a:hover {
 
 @media (min-width: 760px) {
   .page {
-    /* Match the content area to the square album grid at 75% zoom. */
-    --content-size: clamp(500px, 133.33vh - 545px, 720px);
+    /* Keep the desktop footer aligned without stretching content on zoom. */
+    --content-size: 536px;
     zoom: 0.75;
     min-height: auto;
     padding-top: 22px;
@@ -91,10 +91,11 @@ a:hover {
   }
 
   .home-page .bio-list {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     min-height: var(--content-size);
+  }
+
+  .home-page .bio-list li + li {
+    margin-top: 12px;
   }
 
   .reading-page .bookshelf {
