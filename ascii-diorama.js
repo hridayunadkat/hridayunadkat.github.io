@@ -256,6 +256,21 @@
       rect(43, 110, 110, 206, walnut);
       path("M43 110 L55 102 H164 L153 110Z", "#ad8060");
       path("M153 110 L164 102 V305 L153 316Z", "#39271D");
+
+      // Silver film camera resting on the shelf.
+      oval(105, 106, 34, 3, "#39271d99");
+      rect(77, 69, 11, 5, ink);
+      path("M72 74 H91 L97 65 H111 L117 74 H132 V105 H72Z", ink);
+      rect(73, 75, 58, 8, "#c8c9c5");
+      rect(74, 101, 56, 3, "#a9acae");
+      rect(120, 76, 7, 5, ink);
+      oval(83, 89, 3, 3, rust);
+      oval(104, 89, 16, 16, "#d1d2cf");
+      oval(104, 89, 13, 13, ink);
+      oval(104, 89, 9, 9, steel);
+      oval(104, 89, 6, 6, "#101e2b");
+      oval(100, 85, 3, 3, "#edf6ff");
+
       const spines = ["#a87550", "#343434", "#963f29", "#cec3a6", steel, "#5d675e", "#b69262"];
       for (let row = 0; row < 4; row++) {
         const y = 157 + row * 50;
@@ -406,11 +421,16 @@
     const surface = document.createElement("canvas");
     surface.setAttribute("role", "img");
     surface.setAttribute("aria-label", "Animated ASCII diorama: a young fencer in a room overlooking San Francisco, with a bridge, weather balloon, Falcon 9, and three satellites.");
-    host.append(surface);
+    const home = document.createElement("a");
+    home.href = new URL("./", document.currentScript.src);
+    home.setAttribute("aria-label", "Home");
+    home.style.inset = "0";
+    host.append(surface, home);
     // Link bounds use the same room coordinates as room() and vinyl().
     const hotspots = [
       { label: "Reading List", path: "reading-list.html", x: 43, y: 102, w: 121, h: 214 },
       { label: "No-Skip Albums", path: "no-skip-albums/", x: 170, y: 222, w: 109, h: 96 },
+      { label: "Photography", path: "photography/", x: 72, y: 65, w: 60, h: 40 },
     ];
     for (const spot of hotspots) {
       const link = document.createElement("a");
@@ -511,16 +531,16 @@
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
   }
-  function printCover(image) {
+  function printCover(image, side = 480) {
     // Match the square object-fit crop, then render once using the header glyphs.
     const size = Math.min(image.naturalWidth, image.naturalHeight);
     if (!size) return;
-    const cover = canvas(480, 480);
+    const cover = canvas(side, side);
     const ctx = cover.getContext("2d");
     ctx.drawImage(image, (image.naturalWidth - size) / 2, (image.naturalHeight - size) / 2,
       size, size, 0, 0, cover.width, cover.height);
     const output = ctx.createImageData(cover.width, cover.height);
-    const samples = canvas(96, 60);
+    const samples = canvas(side / 5, side / 8);
     window.albumContours?.prepare(image, cover, samples.width, samples.height);
     print(cover, samples.getContext("2d"), output);
     ctx.putImageData(output, 0, 0);
@@ -528,6 +548,7 @@
     cover.dataset.rows = samples.height;
     cover.setAttribute("aria-hidden", "true");
     image.after(cover);
+    return cover;
   }
 
   document.querySelectorAll("[data-ascii-diorama]").forEach(mount);
@@ -535,4 +556,5 @@
     if (image.complete) printCover(image);
     else image.addEventListener("load", () => printCover(image), { once: true });
   });
+  if (document.querySelector(".photo-gallery")) window.printPhoto = printCover;
 })();

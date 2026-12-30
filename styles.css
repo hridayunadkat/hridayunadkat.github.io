@@ -90,7 +90,8 @@ a:hover {
     padding-bottom: 14px;
   }
 
-  .home-page .bio-list {
+  .home-page .bio-list,
+  .photo-gallery {
     min-height: var(--content-size);
   }
 
@@ -243,7 +244,20 @@ h1 {
   writing-mode: vertical-rl;
 }
 
+.book-spine::before,
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("./assets/book-grain.svg") repeat;
+  mix-blend-mode: difference;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
 .book-title {
+  position: relative;
   font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
   line-height: 1;
   white-space: nowrap;
@@ -735,6 +749,102 @@ h1 {
   object-fit: cover;
 }
 
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-content: center;
+}
+
+.photo-gallery a {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-gallery canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: #fafaf966;
+  transition: opacity 500ms ease;
+}
+
+.photo-gallery a:is(:hover, :focus-visible) .photo-print {
+  opacity: 0;
+  animation: focus-pull 420ms ease-out;
+}
+
+/* A coarser H/U print replaces detail outside the tracked focus area. */
+.photo-gallery .photo-edges {
+  background: #fafaf9ce;
+  mask: radial-gradient(ellipse closest-side, transparent 20%, black 88%),
+        radial-gradient(circle at var(--focus-x, 50%) var(--focus-y, 50%), transparent 17%, black 48%);
+  mask-composite: intersect;
+  opacity: var(--edge-blur, 0);
+  transition: opacity 150ms ease-out;
+}
+
+.photo-gallery a:is(:hover, :focus-visible)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  border: 2px solid white;
+  mask: linear-gradient(90deg, black 30%, transparent 30% 70%, black 70%),
+        linear-gradient(black 30%, transparent 30% 70%, black 70%);
+  mask-composite: intersect;
+  pointer-events: none;
+  inset: clamp(14%, var(--focus-y, 50%), 86%) auto auto clamp(14%, var(--focus-x, 50%), 86%);
+  width: 21%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transition: top 90ms ease-out, left 90ms ease-out;
+  animation: focus-lock 550ms ease-out forwards;
+}
+
+@keyframes focus-pull {
+  0% { opacity: 1; }
+  65% { opacity: 0; }
+  79% { opacity: .18; }
+  100% { opacity: 0; }
+}
+
+@keyframes focus-lock {
+  from { transform: scale(1.6); }
+  55% { transform: scale(1); border-color: white; }
+  65%, 82% { border-color: #9bff99; opacity: 1; }
+  to { opacity: .9; border-color: #9bff99; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery a:is(:hover, :focus-visible) .photo-print {
+    animation: none;
+  }
+
+  .photo-gallery a:is(:hover, :focus-visible)::after {
+    display: none;
+  }
+}
+
+.photo-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.photo-gallery a:is(:hover, :focus-visible) {
+  outline: 1px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media (max-width: 759px) {
+  .photo-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .album-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -853,6 +963,10 @@ h1 {
 }
 
 @media (max-width: 520px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .page {
     min-height: auto;
     padding: 34px 24px 48px;
@@ -869,6 +983,7 @@ h1 {
 
   .links {
     flex-wrap: wrap;
+    gap: 5px;
   }
 
   .bio-list li + li {
