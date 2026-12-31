@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="home" viewBox="0 0 24 24">
+    <path d="M2 11 12 2l10 9M4.5 9v12h5v-7h5v7h5V9"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24">
+    <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>
+  </symbol>
+  <symbol id="vinyl" viewBox="0 0 24 24">
+    <path d="M9 18.5V6l11-3v12.5"/>
+    <ellipse cx="6" cy="18.5" rx="3" ry="2.5"/>
+    <ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+  </symbol>
+  <symbol id="camera" viewBox="0 0 24 24">
+    <path d="M4 6.5h3L9 3.5h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/>
+    <circle cx="12" cy="13" r="4"/>
+  </symbol>
+</svg>

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&display=swap");
+
 :root {
   color-scheme: light;
   --background: #fafafa;
@@ -5,6 +7,12 @@
   --muted: #686868;
   --rule: #e1e1e1;
   --link: #171717;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
 }
 
 @font-face {
@@ -52,6 +60,14 @@ a:hover {
   color: #000000;
 }
 
+.org-link {
+  text-decoration: none;
+}
+
+.org-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
 .org-link::before {
   display: inline-block;
   width: 0.9em;
@@ -64,10 +80,9 @@ a:hover {
 
 .page {
   --hero-height: clamp(216px, 31.2vw, 292px);
-  --hero-gap: 32px;
   width: min(100%, 980px);
   min-height: 100vh;
-  padding: 18px 28px 32px;
+  padding: var(--space-6) var(--space-6) var(--space-8);
   margin: 0 auto;
   display: flex;
   align-items: flex-start;
@@ -86,21 +101,15 @@ a:hover {
     --content-size: 536px;
     zoom: 0.75;
     min-height: auto;
-    padding-top: 22px;
-    padding-bottom: 14px;
+    padding-bottom: var(--space-4);
   }
 
-  .home-page .bio-list,
-  .photo-gallery {
+  .home-page .bio-list {
     min-height: var(--content-size);
   }
 
-  .home-page .bio-list li + li {
-    margin-top: 12px;
-  }
-
   .reading-page .bookshelf {
-    min-height: calc((var(--content-size) - 12px) / 2);
+    min-height: calc((var(--content-size) - var(--space-3)) / 2);
     align-items: center;
   }
 
@@ -109,9 +118,7 @@ a:hover {
     min-height: var(--content-size);
     align-content: center;
     margin: 0 auto;
-    gap: 18px;
-    padding-bottom: 0;
-    border-bottom: 0;
+    gap: var(--space-4);
   }
 }
 
@@ -125,7 +132,7 @@ a:hover {
   position: relative;
   width: 80%;
   height: var(--hero-height);
-  margin: 0 auto var(--hero-gap);
+  margin: 0 auto var(--space-8);
   overflow: hidden;
   background: transparent;
 }
@@ -146,10 +153,10 @@ a:hover {
 }
 
 h1 {
-  margin: 0 0 22px;
-  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 0.95;
+  margin: 0 0 var(--space-6);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.025em;
   text-align: center;
@@ -163,9 +170,9 @@ h1 {
 
 .bio-list li {
   color: var(--muted);
-  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: clamp(0.92rem, 1.8vw, 1.06rem);
-  line-height: 1.36;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.4;
   letter-spacing: -0.012em;
 }
 
@@ -175,7 +182,7 @@ h1 {
 }
 
 .bio-list li + li {
-  margin-top: 10px;
+  margin-top: var(--space-3);
 }
 
 .bookshelf {
@@ -192,7 +199,7 @@ h1 {
 }
 
 .featured-bookshelf {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .bookshelf:not(.featured-bookshelf) {
@@ -242,18 +249,6 @@ h1 {
   border-radius: 2px 4px 4px 2px;
   box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.13), 0 10px 18px rgba(0, 0, 0, 0.1);
   writing-mode: vertical-rl;
-}
-
-.book-spine::before,
-.book-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: url("./assets/book-grain.svg") repeat;
-  mix-blend-mode: difference;
-  opacity: 0.09;
-  pointer-events: none;
 }
 
 .book-title {
@@ -749,16 +744,30 @@ h1 {
   object-fit: cover;
 }
 
+@media (max-width: 759px) {
+  .page.photography-page {
+    --hero-height: min(28vw, 29dvh, 292px);
+    --content-size: clamp(240px, 100dvh - var(--hero-height) - 200px, 640px);
+    padding-block: var(--space-4);
+  }
+
+  .photography-page .ascii-hero {
+    width: min(100%, calc(var(--hero-height) * 2.47));
+    margin-bottom: var(--space-4);
+  }
+}
+
 .photo-gallery {
+  width: min(100%, var(--content-size));
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  align-content: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
 }
 
 .photo-gallery a {
   position: relative;
   overflow: hidden;
+  transition: transform 180ms ease;
 }
 
 .photo-gallery canvas {
@@ -835,23 +844,22 @@ h1 {
 }
 
 .photo-gallery a:is(:hover, :focus-visible) {
-  outline: 1px solid var(--link);
-  outline-offset: 3px;
+  z-index: 1;
+  outline: 3px solid var(--background);
+  box-shadow: 0 4px 18px #0003;
 }
 
-@media (max-width: 759px) {
-  .photo-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (prefers-reduced-motion: no-preference) {
+  .photo-gallery a:is(:hover, :focus-visible) {
+    transform: scale(1.65);
   }
 }
 
 .album-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-  margin: 22px 0 36px;
-  padding-bottom: 32px;
-  border-bottom: 2px solid var(--rule);
+  gap: var(--space-6);
+  margin: 0;
 }
 
 .album-card {
@@ -925,51 +933,60 @@ h1 {
   display: none;
 }
 
-.links {
+.site-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 9px;
-  padding-top: 12px;
-  margin-top: 18px;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  margin-top: var(--space-6);
   border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-family: "KaTeX Main", "Latin Modern Roman", "Computer Modern Serif", "Times New Roman", serif;
-  font-size: clamp(0.94rem, 1.8vw, 1.08rem);
-  letter-spacing: -0.012em;
-  text-transform: lowercase;
 }
 
-.contact-links {
+.site-footer nav {
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
+  min-width: 0;
+  gap: var(--space-1);
 }
 
-.contact-links a {
+.site-footer a {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 30px;
-}
-
-.contact-links a:is(:hover, :focus-visible) {
+  width: 40px;
+  height: 40px;
   color: var(--muted);
+  border-radius: var(--space-2);
 }
 
-.contact-links svg {
-  width: 21px;
-  height: 21px;
+.site-footer a[aria-current] {
+  color: var(--text);
+  background: #0000000a;
+}
+
+.site-footer a:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: #00000012;
+}
+
+.site-footer svg {
+  width: 20px;
+  height: 20px;
+}
+
+.links svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 @media (max-width: 520px) {
-  .photo-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .page {
     min-height: auto;
-    padding: 34px 24px 48px;
+    padding: var(--space-8) var(--space-6);
   }
 
   .bookshelf {
@@ -978,16 +995,11 @@ h1 {
 
   .album-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .links {
-    flex-wrap: wrap;
-    gap: 5px;
+    gap: var(--space-4);
   }
 
   .bio-list li + li {
-    margin-top: 16px;
+    margin-top: var(--space-4);
   }
 }
 

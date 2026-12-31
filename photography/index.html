@@ -7,12 +7,12 @@
     <link rel="icon" href="../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" href="../favicon-256.png?v=2" />
     <link rel="apple-touch-icon" href="../favicon.png?v=2" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=5" />
     <script src="../ascii-diorama.js" defer></script>
     <script src="./effects.js" defer></script>
   </head>
   <body>
-    <main class="page">
+    <main class="page photography-page">
       <section class="intro" aria-label="Photography">
         <div class="ascii-hero" data-ascii-diorama></div>
         <h1>Photography</h1>
@@ -55,26 +55,33 @@
           <a href="milky-way.jpg"><img src="milky-way.jpg" alt="The Milky Way rising above a dark mountain ridge" /></a>
         </div>
 
-        <nav class="links" aria-label="Page links">
-          <a href="../index.html">home</a>
-          <span aria-hidden="true">|</span>
-          <a href="../reading-list.html">reading list</a>
-          <span aria-hidden="true">|</span>
-          <a href="../no-skip-albums/">no skip albums</a>
-          <span aria-hidden="true">|</span>
-          <a href="./" aria-current="page">photography</a>
-        </nav>
-        <nav class="contact-links" aria-label="Contact links">
-          <a href="https://www.linkedin.com/in/hridayunadkat/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#linkedin"/></svg>
-          </a>
-          <a href="mailto:hriday@tryripline.com" aria-label="Email">
-            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#email"/></svg>
-          </a>
-          <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer" aria-label="X">
-            <svg aria-hidden="true"><use href="../assets/contact-icons.svg#x"/></svg>
-          </a>
-        </nav>
+        <footer class="site-footer">
+          <nav class="links" aria-label="Pages">
+            <a href="../index.html" aria-label="Home" title="Home">
+              <svg aria-hidden="true"><use href="../assets/navigation.svg#home"/></svg>
+            </a>
+            <a href="../reading-list.html" aria-label="Reading List" title="Reading List">
+              <svg aria-hidden="true"><use href="../assets/navigation.svg#book"/></svg>
+            </a>
+            <a href="../no-skip-albums/" aria-label="No-Skip Albums" title="No-Skip Albums">
+              <svg aria-hidden="true"><use href="../assets/navigation.svg#vinyl"/></svg>
+            </a>
+            <a href="./" aria-label="Photography" title="Photography" aria-current="page">
+              <svg aria-hidden="true"><use href="../assets/navigation.svg#camera"/></svg>
+            </a>
+          </nav>
+          <nav class="contact-links" aria-label="Contact links">
+            <a href="https://www.linkedin.com/in/hridayunadkat/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg aria-hidden="true"><use href="../assets/contact-icons.svg#linkedin"/></svg>
+            </a>
+            <a href="mailto:hriday@tryripline.com" aria-label="Email">
+              <svg aria-hidden="true"><use href="../assets/contact-icons.svg#email"/></svg>
+            </a>
+            <a href="https://x.com/HridayUnadkat" target="_blank" rel="noreferrer" aria-label="X">
+              <svg aria-hidden="true"><use href="../assets/contact-icons.svg#x"/></svg>
+            </a>
+          </nav>
+        </footer>
       </section>
     </main>
   </body>
